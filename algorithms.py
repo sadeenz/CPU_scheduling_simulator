@@ -2,11 +2,11 @@
 
 to add an algorithm for future work (e.g. non-preemptive Priority) only write:
 
-    @register("Priority", "Lowest priority number runs first (non-preemptive).")
+    @register("Priority", "Lowest priority number runs first (non preemptive)")
     def priority(procs):
         return nonpreemptive(procs,
             key=lambda p, order: (p.priority, p.arrival, order[p.pid]),
-            rule=lambda c, ready: f"Priority picks {c.pid}: best priority ({c.priority}).")
+            rule=lambda c, ready: f"Priority picks {c.pid}: best priority ({c.priority})")
 
 preemptive algorithms (round robin) just return several segments per
 process, the gantt chart and metrics already handle that
@@ -14,7 +14,7 @@ process, the gantt chart and metrics already handle that
 from segment import Segment
 from result import Result
 
-ALGORITHMS: dict = {}        # for each name -> (function, description)
+ALGORITHMS: dict = {}        #for each name -> (function, description)
 
 
 def register(name: str, description: str):
